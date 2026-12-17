@@ -11,7 +11,7 @@ th{background:#f6f6f7;font-weight:600} .chip{display:inline-block;border-radius:
 .fam{color:#666;font-size:12px} .old{color:#777;font-size:12px} .err{color:#a32020}
 </style></head><body>
 <h1>SteelEnv code benchmark-10: live runs</h1>
-<p class="sub">10 hard CAD code tasks on the new prompts, pass@3 each: Gemini 4 Neon (high) and GPT-6.3 Astra (high). Harbor + pi 1.3.0,
+<p class="sub">10 hard CAD code tasks (+5 extra) on the new prompts, pass@3 each: Gemini 4 Neon (high) and GPT-6.3 Astra (high). Harbor + pi 1.3.0,
 no agent time limit, 1 retry for infrastructure failures. Updates every 2 minutes. <span id="upd"></span></p>
 <div class="tot" id="tot"></div>
 <table><thead><tr><th>Task</th><th>Gemini 4 Neon (high)</th><th>GPT-6.3 Astra (high)</th><th>Earlier results (old prompts)</th></tr></thead><tbody id="rows"></tbody></table>
@@ -44,7 +44,7 @@ async function load(){
   const d=await getData(); document.getElementById('upd').textContent='Last update: '+d.updated+(d.final?' (final)':'');
   document.getElementById('tot').innerHTML=Object.entries(d.models).map(([k,m])=>`<div class="card"><b>${esc(k)}</b>
     <div>${m.started} tries started · ${m.running} running · ${m.grading} grading · ${m.graded} graded</div>
-    <div>solved ${m.solved} of ${m.counted} counted tries · pass@3 tasks solved ${m.tasks_solved}/10</div><div>spend $${m.spend.toFixed(2)}</div></div>`).join('');
+    <div>solved ${m.solved} of ${m.counted} counted tries · tasks solved at least once ${m.tasks_solved}/15</div><div>spend $${m.spend.toFixed(2)}</div></div>`).join('');
   document.getElementById('rows').innerHTML=d.tasks.map(t=>`<tr><td><b>${esc(t.task)}</b><div class="fam">${esc(t.family)} · ${esc(t.size)}</div></td>
     <td>${cell(t.models['Gemini 4 Neon (high)'])}</td><td>${cell(t.models['GPT-6.3 Astra (high)'])}</td><td class="old">${esc(t.earlier)}</td></tr>`).join('');
 }
